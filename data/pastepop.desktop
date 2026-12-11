@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=PastePop
+GenericName=Clipboard History
+Comment=Open your clipboard history (Super+V)
+Exec=pastepop
+Icon=edit-paste
+Terminal=false
+Categories=Utility;
+Keywords=clipboard;paste;copy;history;

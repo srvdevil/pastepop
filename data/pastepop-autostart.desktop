@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=PastePop
+Comment=Clipboard history daemon (Super+V)
+Exec=/usr/bin/pastepop-daemon
+Icon=edit-paste
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
