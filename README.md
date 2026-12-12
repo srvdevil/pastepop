@@ -24,7 +24,7 @@
 Download `pastepop_<version>_all.deb` from the [Releases](../../releases) page, then:
 
 ```bash
-sudo apt install ./pastepop_1.0.1_all.deb
+sudo apt install ./pastepop_1.0.2_all.deb
 ```
 
 Log out and back in. PastePop starts at login and sets up <kbd>Super</kbd>+<kbd>V</kbd> the first time it runs.

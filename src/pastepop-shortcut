@@ -16,16 +16,32 @@ list_add() { python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace(
 list_del() { python3 -c 'import ast,sys; l=ast.literal_eval(sys.argv[1].replace("@as ","")); print(str([i for i in l if i!=sys.argv[2]]))' "$1" "$2"; }
 
 cinnamon() {
-  local base=/org/cinnamon/desktop/keybindings/custom-keybindings/pastepop
-  local cur; cur="$(gsettings get org.cinnamon.desktop.keybindings custom-list)"
+  # Cinnamon only unregisters custom shortcuts whose id contains "custom", so the id must.
+  local root=/org/cinnamon/desktop/keybindings/custom-keybindings
+  local id=custom-pastepop legacy=pastepop
+  local key=org.cinnamon.desktop.keybindings
+  local cur; cur="$(gsettings get $key custom-list)"
+  # Versions before this fix used the id "$legacy", which Cinnamon never releases.
+  # Re-adding it with no key makes Cinnamon drop the old grab; then forget it.
+  if echo "$cur" | grep -q "'$legacy'"; then
+    dconf write "$root/$legacy/binding" "@as []"
+    gsettings set $key custom-list "$(list_del "$cur" "$legacy")"
+    gsettings set $key custom-list "$cur"
+    sleep 0.5
+    cur="$(list_del "$cur" "$legacy")"
+    gsettings set $key custom-list "$cur"
+    dconf reset -f "$root/$legacy/"
+  fi
   if [ "$ACTION" = install ]; then
-    dconf write "$base/name" "'PastePop clipboard'"
-    dconf write "$base/command" "'$CMD'"
-    dconf write "$base/binding" "['<Super>v']"
-    gsettings set org.cinnamon.desktop.keybindings custom-list "$(list_add "$cur" pastepop)"
+    dconf write "$root/$id/name" "'PastePop clipboard'"
+    dconf write "$root/$id/command" "'$CMD'"
+    dconf write "$root/$id/binding" "['<Super>v']"
+    # Re-list so Cinnamon re-reads the entry even when it already existed.
+    gsettings set $key custom-list "$(list_del "$cur" "$id")"
+    gsettings set $key custom-list "$(list_add "$cur" "$id")"
   else
-    gsettings set org.cinnamon.desktop.keybindings custom-list "$(list_del "$cur" pastepop)"
-    dconf reset -f "$base/"
+    gsettings set $key custom-list "$(list_del "$cur" "$id")"
+    dconf reset -f "$root/$id/"
   fi
 }
 
