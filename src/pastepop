@@ -16,7 +16,7 @@ import subprocess
 import sys
 import time
 
-VERSION = "1.0.0"
+VERSION = "1.0.1"
 DATA = os.environ.get("PASTEPOP_DIR") or os.path.join(
     os.environ.get("XDG_DATA_HOME") or os.path.expanduser("~/.local/share"), "pastepop")
 INDEX = os.path.join(DATA, "index.json")
@@ -29,17 +29,17 @@ TERMINALS = {"gnome-terminal", "gnome-terminal-server", "xfce4-terminal", "mate-
              "lxterminal", "qterminal", "ptyxis", "com.mitchellh.ghostty", "ghostty"}
 
 THEME = """
-* { font: "Inter 11, Noto Sans 11, Sans 11"; bg: #1c1c1e; fg: #f2f2f7; dim: #8e8e93; sel: #0a84ff; }
-window { width: 460px; border-radius: 14px; border: 1px; border-color: #ffffff22;
+* { font: "Inter 11, Noto Sans 11, Sans 11"; bg: #1c1c1e; fg: #f2f2f7; dim: #8e8e93; sel: #3d8bff; }
+window { width: 460px; border-radius: 24px; border: 1px; border-color: #ffffff22;
          background-color: @bg; padding: 10px; }
 mainbox { background-color: transparent; spacing: 8px; }
-inputbar { background-color: #ffffff12; border-radius: 9px; padding: 8px 10px;
+inputbar { background-color: #ffffff12; border-radius: 16px; padding: 8px 10px;
            children: [entry]; }
 entry { text-color: @fg; background-color: transparent; placeholder: "Search clipboard";
         placeholder-color: @dim; }
 listview { lines: 9; fixed-height: false; scrollbar: false; spacing: 2px;
            background-color: transparent; }
-element { padding: 8px 10px; border-radius: 8px; background-color: transparent;
+element { padding: 8px 12px; border-radius: 14px; background-color: transparent;
           text-color: @fg; spacing: 10px; }
 element normal.normal, element alternate.normal, element normal.active,
 element alternate.active { background-color: transparent; text-color: @fg; }
